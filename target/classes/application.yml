@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: portfolio-manager
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:portfolio_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+
+server:
+  port: 8082
+  servlet:
+    context-path: /
+
+# External stock API (Alpha Vantage). No hardcoded keys - set via env or profile.
+app:
+  stock-api:
+    alpha-vantage:
+      api-key: ${ALPHA_VANTAGE_API_KEY:demo}
+      base-url: https://www.alphavantage.co
+  # Gemini AI chatbot (optional). Set GEMINI_API_KEY env or app.gemini.api-key.
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+
+logging:
+  level:
+    root: INFO
+    com.yourorg.portfolio: INFO
